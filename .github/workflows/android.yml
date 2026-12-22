@@ -26,6 +26,8 @@ jobs:
           fi
       - run: npm install --no-audit --no-fund
       - run: npx cap sync android
+      - name: Versiya raqami
+        run: sed -i "s/versionCode [0-9]*/versionCode $((GITHUB_RUN_NUMBER+10))/" android/app/build.gradle
       - run: cd android && chmod +x gradlew && ./gradlew assembleRelease
       - uses: actions/upload-artifact@v4
         with:
