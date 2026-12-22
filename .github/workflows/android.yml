@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -29,3 +31,10 @@ jobs:
         with:
           name: Davomat-APK
           path: android/app/build/outputs/apk/release/*.apk
+      - name: Yuklab olish havolasi (Release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Davomat ilovasi (Android)
+          body: Android telefonlar uchun Davomat ilovasi. Faylni yuklab oling va oching.
+          files: android/app/build/outputs/apk/release/*.apk
