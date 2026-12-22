@@ -1,0 +1,3 @@
+{"appId":"uz.texnikum.davomat","appName":"Davomat","webDir":"www",
+"server":{"url":"https://texnikum-davomat.vercel.app","cleartext":false,"allowNavigation":["texnikum-davomat.vercel.app","ukrzsyltuhggfvilrjpf.supabase.co"]},
+"android":{"allowMixedContent":false},"ios":{"contentInset":"always"}}

@@ -1,0 +1,31 @@
+name: Android APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - name: Imzo kaliti (keshda saqlanadi)
+        uses: actions/cache@v4
+        with:
+          path: android/app/davomat-internal.keystore
+          key: davomat-keystore-v1
+      - name: Kalit yo'q bo'lsa yaratish
+        run: |
+          if [ ! -f android/app/davomat-internal.keystore ]; then
+            keytool -genkeypair -keystore android/app/davomat-internal.keystore -alias davomat -keyalg RSA -keysize 2048 -validity 10000 -storepass davomat2026 -keypass davomat2026 -dname "CN=Davomat, O=Texnikum, C=UZ"
+          fi
+      - run: npm install --no-audit --no-fund
+      - run: npx cap sync android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleRelease
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Davomat-APK
+          path: android/app/build/outputs/apk/release/*.apk
